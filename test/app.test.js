@@ -24,3 +24,23 @@ test('GET /api/hello responde a mensagem do frontend', async () => {
   assert.equal(status, 200);
   assert.match(body.message, /BFF/);
 });
+
+test('cada requisicao gera uma linha de log com frase de motivacao', async () => {
+  const linhas = [];
+  const original = console.log;
+  console.log = (linha) => linhas.push(linha);
+  try {
+    await get('/api/hello');
+    await get('/health');
+  } finally {
+    console.log = original;
+  }
+  assert.equal(linhas.length, 1, 'o /health nao deve gerar log');
+  assert.match(linhas[0], /GET \/api\/hello 200 [\d.]+ms \| \S/);
+});
+
+test('ha frases de motivacao para os logs', async () => {
+  const { frases, motivacao } = await import('../src/motivacao.js');
+  assert.ok(frases.length >= 5);
+  assert.ok(frases.includes(motivacao()));
+});
