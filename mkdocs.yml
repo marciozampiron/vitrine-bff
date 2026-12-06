@@ -1,0 +1,8 @@
+site_name: vitrine-bff
+site_description: BFF Node de vitrine
+nav:
+  - Visao geral: index.md
+  - Esteira: esteira.md
+  - Operacao: operacao.md
+plugins:
+  - techdocs-core

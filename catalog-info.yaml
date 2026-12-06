@@ -1,0 +1,63 @@
+# O BFF e registrado primeiro e declara o System e a API que o frontend usa.
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: vitrine
+  description: "Aplicacao vitrine da apresentacao do golden path"
+  links:
+    - url: http://vitrine.localhost:8088
+      title: Abrir aplicacao
+      icon: web
+spec:
+  owner: group:default/guests
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: vitrine-bff
+  description: BFF de vitrine
+  annotations:
+    github.com/project-slug: marciozampiron/vitrine-bff
+    backstage.io/kubernetes-id: vitrine
+    # Aba "Jenkins": builds do pipeline multibranch deste repositorio.
+    jenkins.io/job-full-name: poc-golden-path/vitrine-bff
+    # Aba "Docs": mkdocs.yml + docs/ deste repositorio.
+    backstage.io/techdocs-ref: dir:.
+  tags: [nodejs, bff, golden-path]
+  links:
+    - url: http://localhost:8080/job/poc-golden-path/job/vitrine-bff/
+      title: Esteira no Jenkins
+      icon: dashboard
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/guests
+  system: vitrine
+  providesApis: [vitrine-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: vitrine-api
+  description: API HTTP exposta pelo BFF de vitrine
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: group:default/guests
+  system: vitrine
+  definition: |
+    openapi: 3.0.3
+    info:
+      title: vitrine BFF
+      version: 0.1.0
+    paths:
+      /health:
+        get:
+          summary: Health check
+          responses:
+            '200': {description: OK}
+      /api/hello:
+        get:
+          summary: Mensagem de boas-vindas para o frontend
+          responses:
+            '200': {description: OK}
