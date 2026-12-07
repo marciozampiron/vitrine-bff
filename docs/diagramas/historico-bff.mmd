@@ -1,0 +1,14 @@
+gitGraph
+  commit id: "v1: initial commit"
+  branch feat/v2
+  commit id: "mensagem v2"
+  checkout main
+  merge feat/v2 id: "PR #1 → v2"
+  branch feat/logs-motivacao
+  commit id: "logs com frases"
+  checkout main
+  merge feat/logs-motivacao id: "PR #2 → v3"
+  branch docs/documentacao-detalhada
+  commit id: "docs + diagramas"
+  checkout main
+  merge docs/documentacao-detalhada id: "PR #3 docs"

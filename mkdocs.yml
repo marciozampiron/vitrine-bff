@@ -1,8 +1,15 @@
 site_name: vitrine-bff
-site_description: BFF Node de vitrine
+site_description: "BFF Node/Express da vitrine: arquitetura, API, estados, logs, esteira e operação"
 nav:
-  - Visao geral: index.md
+  - Visão geral: index.md
+  - Arquitetura: arquitetura.md
+  - API: api.md
+  - Estados do pod: estados.md
+  - Logs: logs.md
+  - Desenvolvimento: desenvolvimento.md
   - Esteira: esteira.md
-  - Operacao: operacao.md
+  - Operação: operacao.md
+  - Histórico: historico.md
+  - Decisões: decisoes.md
 plugins:
   - techdocs-core

@@ -1,0 +1,21 @@
+stateDiagram-v2
+  state "Pending" as Pending
+  state "Iniciando o Node" as Iniciando
+  state "Rodando, ainda fora do Service" as NaoPronto
+  state "Pronto (recebe tráfego)" as Pronto
+  state "Encerrando" as Encerrando
+  [*] --> Pending: rollout, escala ou rollback cria o pod
+  Pending --> Iniciando: imagem baixada do registry
+  Iniciando --> NaoPronto: log "BFF de vitrine no ar, ouvindo na porta 3001"
+  NaoPronto --> Pronto: readinessProbe GET /health → 200
+  state Pronto {
+    state "Ocioso" as Ocioso
+    state "Atendendo" as Atendendo
+    [*] --> Ocioso
+    Ocioso --> Atendendo: requisição /api/*
+    Atendendo --> Ocioso: 1 linha de log com frase
+    Ocioso --> Ocioso: a cada 30 s "Tudo certo por aqui."
+  }
+  Pronto --> NaoPronto: /health falha
+  Pronto --> Encerrando: SIGTERM (novo deploy, escala para baixo, remoção)
+  Encerrando --> [*]: log "encerrando com elegância" + server.close()

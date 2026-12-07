@@ -4,6 +4,9 @@ kind: System
 metadata:
   name: vitrine
   description: "Aplicacao vitrine da apresentacao do golden path"
+  annotations:
+    # "View TechDocs" no System: mesma documentacao do BFF.
+    backstage.io/techdocs-ref: dir:.
   links:
     - url: http://vitrine.localhost:8088
       title: Abrir aplicacao
@@ -40,6 +43,9 @@ kind: API
 metadata:
   name: vitrine-api
   description: API HTTP exposta pelo BFF de vitrine
+  annotations:
+    # "View TechDocs" na API: a pagina API da documentacao do BFF.
+    backstage.io/techdocs-ref: dir:.
 spec:
   type: openapi
   lifecycle: experimental
