@@ -21,5 +21,5 @@ app.use((req, res, next) => {
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
 
 app.get('/api/hello', (_req, res) =>
-  res.json({ message: 'Frontend conectado ao BFF de vitrine 🚀 — v3' }),
+  res.json({ message: 'Frontend conectado ao BFF de vitrine 🚀 — v4' }),
 );
